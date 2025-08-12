@@ -1,2 +1,60 @@
-<app-nx-welcome></app-nx-welcome>
-<router-outlet></router-outlet>
+<mat-sidenav-container class="layout">
+  <mat-sidenav mode="side" [opened]="sidenavOpened()" class="sidenav">
+    <h3 class="sidenav-title">Angular 20</h3>
+    <mat-nav-list>
+      <a mat-list-item [routerLink]="['/']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <mat-icon>home</mat-icon>
+        <span>Overview</span>
+      </a>
+      <a mat-list-item [routerLink]="['/signals']" routerLinkActive="active">
+        <mat-icon>bolt</mat-icon>
+        <span>Signals & Inputs/Outputs</span>
+      </a>
+      <a mat-list-item [routerLink]="['/control-flow']" routerLinkActive="active">
+        <mat-icon>sync_alt</mat-icon>
+        <span>New Control Flow</span>
+      </a>
+      <a mat-list-item [routerLink]="['/defer']" routerLinkActive="active">
+        <mat-icon>hourglass_empty</mat-icon>
+        <span>Deferrable Views</span>
+      </a>
+      <a mat-list-item [routerLink]="['/view-transitions']" routerLinkActive="active">
+        <mat-icon>animation</mat-icon>
+        <span>View Transitions</span>
+      </a>
+      <a mat-list-item [routerLink]="['/material']" routerLinkActive="active">
+        <mat-icon>palette</mat-icon>
+        <span>Material v20</span>
+      </a>
+      <a mat-list-item [routerLink]="['/template-syntax']" routerLinkActive="active">
+        <mat-icon>functions</mat-icon>
+        <span>Template Syntax</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary" class="toolbar">
+      <button mat-icon-button (click)="sidenavOpened.set(!sidenavOpened())" aria-label="Toggle sidenav">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span class="title">{{ title }}</span>
+      <span class="spacer"></span>
+      <a mat-button href="https://angular.dev" target="_blank" rel="noreferrer">
+        <mat-icon>open_in_new</mat-icon>
+        Docs
+      </a>
+      <a mat-icon-button href="https://github.com/angular/angular" target="_blank" rel="noreferrer" aria-label="Angular on GitHub">
+        <mat-icon>code</mat-icon>
+      </a>
+    </mat-toolbar>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+
+    <footer class="footer">
+      <span>© {{ year() }} Angular 20 Demo</span>
+    </footer>
+  </mat-sidenav-content>
+</mat-sidenav-container>
