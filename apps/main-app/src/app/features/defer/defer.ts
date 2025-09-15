@@ -27,6 +27,14 @@ export class HeavyComponent {
       </mat-card-header>
       <mat-card-content>
         <p>Below content is deferred until interaction:</p>
+        <p>
+          Use &#64;defer to lazily render heavy UI. This demo waits for a user
+          interaction and <em>prefetches</em> on browser idle. While waiting, the
+          &#64;placeholder is shown; during fetch, &#64;loading appears; and on errors,
+          &#64;error is displayed.
+        </p>
+        <p><strong>Interaction</strong>: the first user action on this area (e.g. click, focus, keydown, pointer down) triggers rendering.</p>
+        <p><strong>Prefetch</strong>: the code is downloaded early when the browser is idle, but it isn’t instantiated until the interaction happens.</p>
 
         @defer (on interaction; prefetch on idle) {
           <app-heavy></app-heavy>

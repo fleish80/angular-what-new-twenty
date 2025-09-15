@@ -21,6 +21,11 @@ import { MatButtonModule } from '@angular/material/button';
             <span matListItemTitle>Signals, &#64;input(), &#64;output(), &#64;model(), &#64;computed()</span>
             <span matListItemLine>Signal-based component APIs</span>
           </a>
+          <a mat-list-item [routerLink]="['/io-model']">
+            <mat-icon matListItemIcon>person</mat-icon>
+            <span matListItemTitle>Inputs / Models / Outputs</span>
+            <span matListItemLine>Child component using &#64;input, &#64;model, &#64;output</span>
+          </a>
           <a mat-list-item [routerLink]="['/control-flow']">
             <mat-icon matListItemIcon>sync_alt</mat-icon>
             <span matListItemTitle>New Control Flow</span>
@@ -40,6 +45,11 @@ import { MatButtonModule } from '@angular/material/button';
             <mat-icon matListItemIcon>palette</mat-icon>
             <span matListItemTitle>Material v20</span>
             <span matListItemLine>Updated components & theming</span>
+          </a>
+          <a mat-list-item [routerLink]="['/tagged-templates']">
+            <mat-icon matListItemIcon>local_offer</mat-icon>
+            <span matListItemTitle>Tagged Templates</span>
+            <span matListItemLine>Tagged template literal processing demo</span>
           </a>
         </mat-nav-list>
       </mat-card-content>

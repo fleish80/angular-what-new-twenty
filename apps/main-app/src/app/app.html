@@ -10,6 +10,10 @@
         <mat-icon>bolt</mat-icon>
         <span>Signals & Inputs/Outputs</span>
       </a>
+      <a mat-list-item [routerLink]="['/io-model']" routerLinkActive="active">
+        <mat-icon>person</mat-icon>
+        <span>Inputs / Models / Outputs</span>
+      </a>
       <a mat-list-item [routerLink]="['/control-flow']" routerLinkActive="active">
         <mat-icon>sync_alt</mat-icon>
         <span>New Control Flow</span>
@@ -29,6 +33,10 @@
       <a mat-list-item [routerLink]="['/template-syntax']" routerLinkActive="active">
         <mat-icon>functions</mat-icon>
         <span>Template Syntax</span>
+      </a>
+      <a mat-list-item [routerLink]="['/tagged-templates']" routerLinkActive="active">
+        <mat-icon>local_offer</mat-icon>
+        <span>Tagged Templates</span>
       </a>
     </mat-nav-list>
   </mat-sidenav>

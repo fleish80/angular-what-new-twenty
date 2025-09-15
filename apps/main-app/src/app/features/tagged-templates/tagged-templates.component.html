@@ -1,0 +1,26 @@
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>Tagged Template Literals</mat-card-title>
+    <mat-card-subtitle>Angular 20: use tagged templates directly in HTML</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>Name</mat-label>
+        <input matInput [value]="name()" (input)="name.set($any($event.target).value)" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Age</mat-label>
+        <input matInput type="number" [value]="age()" (input)="age.set($any($event.target).valueAsNumber)" />
+      </mat-form-field>
+    </div>
+
+    <!-- Tagged template literal directly in template -->
+    <p [innerHTML]="highlight`User ${name()} is ${age()} years old.`"></p>
+
+    <!-- Plain template literal directly in template -->
+    <p>Raw template literal: {{ `User ${name()} is ${age()} years old.` }}</p>
+  </mat-card-content>
+</mat-card>
+
+
